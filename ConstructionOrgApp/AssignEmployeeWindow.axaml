@@ -1,0 +1,28 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ConstructionOrgApp.AssignEmployeeWindow"
+        Title="Назначить сотрудника на проект"
+        Width="500"
+        Height="350">
+	<StackPanel Margin="15" Spacing="10">
+		<TextBlock Text="{Binding EmployeeName}"
+				   FontSize="16"
+				   FontWeight="Bold"
+				   HorizontalAlignment="Center" />
+
+		<TextBlock Text="Проект:" />
+		<ComboBox Name="ComboProjects"
+				  PlaceholderText="Выберите проект" />
+
+		<TextBlock Text="Дата начала:" />
+		<DatePicker Name="DatePickerFrom" />
+
+		<TextBlock Text="Дата окончания:" />
+		<DatePicker Name="DatePickerTo" />
+
+		<Button Content="Назначить"
+				Click="BtnAssign_Click"
+				Height="35"
+				Margin="0,15,0,0" />
+	</StackPanel>
+</Window>

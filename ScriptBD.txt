@@ -1,0 +1,214 @@
+-- Создание базы данных (выполняется отдельно, не внутри транзакции)
+-- DROP DATABASE IF EXISTS construction_org_db;
+-- CREATE DATABASE construction_org_db;
+
+-- Подключись к construction_org_db, затем выполни всё ниже:
+
+-- Таблица заказчиков
+CREATE TABLE Customers (
+    CustomerId SERIAL PRIMARY KEY,
+    Name VARCHAR(100) NOT NULL,
+    ContactInfo VARCHAR(200)
+);
+
+-- Таблица проектов
+CREATE TABLE Projects (
+    ProjectId SERIAL PRIMARY KEY,
+    CustomerId INT NOT NULL REFERENCES Customers(CustomerId) ON DELETE CASCADE,
+    Name VARCHAR(150) NOT NULL,
+    Description TEXT,
+    PlannedStartDate DATE,
+    PlannedEndDate DATE,
+    ActualStartDate DATE,
+    ActualEndDate DATE,
+    Status VARCHAR(50) DEFAULT 'Planned' -- Planned, InProgress, Completed, Delayed
+);
+
+-- Этапы проекта
+CREATE TABLE ProjectStages (
+    StageId SERIAL PRIMARY KEY,
+    ProjectId INT NOT NULL REFERENCES Projects(ProjectId) ON DELETE CASCADE,
+    Name VARCHAR(100) NOT NULL,
+    Description TEXT,
+    PlannedStartDate DATE,
+    PlannedEndDate DATE,
+    ActualStartDate DATE,
+    ActualEndDate DATE,
+    Status VARCHAR(50) DEFAULT 'Pending' -- Pending, InProgress, Completed
+);
+
+-- Сотрудники
+CREATE TABLE Employees (
+    EmployeeId SERIAL PRIMARY KEY,
+    FullName VARCHAR(100) NOT NULL,
+    Position VARCHAR(100),
+    Qualification TEXT,
+    HourlyRate DECIMAL(10, 2)
+);
+
+-- Назначение сотрудников на проекты
+CREATE TABLE EmployeeAssignments (
+    AssignmentId SERIAL PRIMARY KEY,
+    EmployeeId INT NOT NULL REFERENCES Employees(EmployeeId) ON DELETE CASCADE,
+    ProjectId INT NOT NULL REFERENCES Projects(ProjectId) ON DELETE CASCADE,
+    AssignedFrom DATE,
+    AssignedTo DATE,
+    HoursWorked DECIMAL(6, 2) DEFAULT 0.00
+);
+
+-- Оборудование / техника
+CREATE TABLE Equipment (
+    EquipmentId SERIAL PRIMARY KEY,
+    Name VARCHAR(100) NOT NULL,
+    Type VARCHAR(100),
+    Status VARCHAR(50) DEFAULT 'Available', -- Available, InUse, Maintenance
+    Location VARCHAR(150),
+    LastMaintenanceDate DATE
+);
+
+-- Назначение оборудования на проект
+CREATE TABLE EquipmentAssignments (
+    AssignmentId SERIAL PRIMARY KEY,
+    EquipmentId INT NOT NULL REFERENCES Equipment(EquipmentId) ON DELETE CASCADE,
+    ProjectId INT NOT NULL REFERENCES Projects(ProjectId) ON DELETE CASCADE,
+    AssignedFrom DATE,
+    AssignedTo DATE
+);
+
+-- Материалы
+CREATE TABLE Materials (
+    MaterialId SERIAL PRIMARY KEY,
+    Name VARCHAR(100) NOT NULL,
+    Unit VARCHAR(20), -- шт, кг, м³ и т.д.
+    UnitPrice DECIMAL(10, 2)
+);
+
+-- Складские остатки
+CREATE TABLE WarehouseStock (
+    StockId SERIAL PRIMARY KEY,
+    MaterialId INT NOT NULL REFERENCES Materials(MaterialId) ON DELETE CASCADE,
+    Quantity DECIMAL(10, 3) NOT NULL DEFAULT 0.000
+);
+
+-- Закупки материалов
+CREATE TABLE Purchases (
+    PurchaseId SERIAL PRIMARY KEY,
+    MaterialId INT NOT NULL REFERENCES Materials(MaterialId) ON DELETE CASCADE,
+    ProjectId INT REFERENCES Projects(ProjectId) ON DELETE SET NULL, -- может быть не привязана сразу
+    Quantity DECIMAL(10, 3) NOT NULL,
+    TotalCost DECIMAL(12, 2) NOT NULL,
+    PurchaseDate DATE NOT NULL DEFAULT CURRENT_DATE
+);
+
+-- Бюджеты проектов и затраты
+CREATE TABLE Budgets (
+    BudgetId SERIAL PRIMARY KEY,
+    ProjectId INT NOT NULL REFERENCES Projects(ProjectId) ON DELETE CASCADE,
+    PlannedLaborCost DECIMAL(12, 2) DEFAULT 0.00,
+    PlannedMaterialCost DECIMAL(12, 2) DEFAULT 0.00,
+    PlannedEquipmentCost DECIMAL(12, 2) DEFAULT 0.00,
+    PlannedOtherCost DECIMAL(12, 2) DEFAULT 0.00,
+    TotalPlannedBudget DECIMAL(12, 2) GENERATED ALWAYS AS (
+        PlannedLaborCost + PlannedMaterialCost + PlannedEquipmentCost + PlannedOtherCost
+    ) STORED
+);
+
+-- Фактические затраты
+CREATE TABLE Expenses (
+    ExpenseId SERIAL PRIMARY KEY,
+    ProjectId INT NOT NULL REFERENCES Projects(ProjectId) ON DELETE CASCADE,
+    ExpenseType VARCHAR(50) NOT NULL, -- Labor, Material, Equipment, Other
+    Description TEXT,
+    Amount DECIMAL(12, 2) NOT NULL,
+    ExpenseDate DATE NOT NULL DEFAULT CURRENT_DATE
+);
+
+-- Документы
+CREATE TABLE Documents (
+    DocumentId SERIAL PRIMARY KEY,
+    ProjectId INT NOT NULL REFERENCES Projects(ProjectId) ON DELETE CASCADE,
+    Title VARCHAR(150) NOT NULL,
+    DocumentType VARCHAR(50), -- Contract, Estimate, Act, Report и т.д.
+    FilePath VARCHAR(300), -- путь к файлу или имя
+    UploadDate DATE NOT NULL DEFAULT CURRENT_DATE
+);
+
+-- Заказчики
+INSERT INTO Customers (Name, ContactInfo) VALUES
+('ООО "ГорСтрой"', 'gorstroy@example.com, +7 (495) 123-45-67'),
+('ИП Сидоров А.В.', 'sidorov.av@example.com, +7 (916) 987-65-43'),
+('АО "МегаСтрой"', 'info@megastroy.ru');
+
+-- Проекты
+INSERT INTO Projects (CustomerId, Name, Description, PlannedStartDate, PlannedEndDate, Status) VALUES
+(1, 'ЖК "Солнечный"', 'Строительство 10-этажного жилого комплекса', '2025-03-01', '2026-08-01', 'InProgress'),
+(2, 'Реконструкция офиса', 'Ремонт и перепланировка офисного здания', '2025-05-10', '2025-09-30', 'Planned'),
+(3, 'Складской комплекс', 'Строительство логистического центра', '2025-01-15', '2025-12-01', 'Delayed');
+
+-- Этапы проекта
+INSERT INTO ProjectStages (ProjectId, Name, Description, PlannedStartDate, PlannedEndDate, Status) VALUES
+(1, 'Фундамент', 'Заливка и армирование фундамента', '2025-03-01', '2025-05-01', 'Completed'),
+(1, 'Коробка', 'Возведение стен и перекрытий', '2025-05-02', '2025-10-01', 'InProgress'),
+(2, 'Демонтаж', 'Снос старых перегородок', '2025-05-10', '2025-05-20', 'Pending'),
+(3, 'Кровля', 'Монтаж кровли и водостоков', '2025-07-01', '2025-08-15', 'Pending');
+
+-- Сотрудники
+INSERT INTO Employees (FullName, Position, Qualification, HourlyRate) VALUES
+('Иванов Иван Иванович', 'Прораб', 'Высшее строительное', 1200.00),
+('Петрова Анна Сергеевна', 'Инженер-сметчик', 'Высшее экономическое', 1000.00),
+('Смирнов Дмитрий Алексеевич', 'Мастер участка', 'Среднее специальное', 800.00);
+
+-- Назначение сотрудников на проекты
+INSERT INTO EmployeeAssignments (EmployeeId, ProjectId, AssignedFrom, AssignedTo) VALUES
+(1, 1, '2025-03-01', '2026-08-01'),
+(2, 1, '2025-03-01', '2026-08-01'),
+(3, 2, '2025-05-10', '2025-09-30');
+
+-- Оборудование
+INSERT INTO Equipment (Name, Type, Status, Location, LastMaintenanceDate) VALUES
+('Экскаватор CAT 320', 'Землеройная техника', 'InUse', 'Площадка ЖК "Солнечный"', '2025-02-10'),
+('Бетономешалка B-200', 'Бетонное оборудование', 'Available', 'Склад №1', '2025-01-20'),
+('Подъёмный кран КС-55717', 'Грузоподъёмное', 'Maintenance', 'Сервисный центр', '2025-03-01');
+
+-- Назначение оборудования на проект
+INSERT INTO EquipmentAssignments (EquipmentId, ProjectId, AssignedFrom, AssignedTo) VALUES
+(1, 1, '2025-03-01', '2025-06-01');
+
+-- Материалы
+INSERT INTO Materials (Name, Unit, UnitPrice) VALUES
+('Цемент М500', 'кг', 12.50),
+('Песок строительный', 'м³', 1200.00),
+('Кирпич керамический', 'шт', 15.00),
+('Арматура Ø12', 'пог.м', 45.00);
+
+-- Складские остатки
+INSERT INTO WarehouseStock (MaterialId, Quantity) VALUES
+(1, 5000.000),   -- Цемент
+(2, 80.500),     -- Песок
+(3, 20000.000),  -- Кирпич
+(4, 1500.000);   -- Арматура
+
+-- Закупки материалов
+INSERT INTO Purchases (MaterialId, ProjectId, Quantity, TotalCost, PurchaseDate) VALUES
+(1, 1, 3000.000, 37500.00, '2025-02-25'),
+(2, 1, 50.000, 60000.00, '2025-02-26'),
+(3, 3, 10000.000, 150000.00, '2025-01-20');
+
+-- Бюджеты проектов
+INSERT INTO Budgets (ProjectId, PlannedLaborCost, PlannedMaterialCost, PlannedEquipmentCost, PlannedOtherCost) VALUES
+(1, 5000000.00, 3000000.00, 800000.00, 200000.00),
+(2, 800000.00, 300000.00, 50000.00, 30000.00),
+(3, 12000000.00, 7000000.00, 1500000.00, 500000.00);
+
+-- Фактические затраты
+INSERT INTO Expenses (ProjectId, ExpenseType, Description, Amount, ExpenseDate) VALUES
+(1, 'Material', 'Закупка цемента и песка', 97500.00, '2025-02-26'),
+(1, 'Labor', 'Оплата прораба и бригады за март', 360000.00, '2025-04-05'),
+(2, 'Other', 'Проектная документация', 45000.00, '2025-04-10');
+
+-- Документы
+INSERT INTO Documents (ProjectId, Title, DocumentType, FilePath) VALUES
+(1, 'Договор с ООО "ГорСтрой"', 'Contract', 'docs/project1/contract.pdf'),
+(1, 'Смета ЖК "Солнечный"', 'Estimate', 'docs/project1/estimate_v1.pdf'),
+(2, 'Техническое задание на реконструкцию', 'Specification', 'docs/project2/spec.pdf'),
+(3, 'Акт сдачи-приемки фундамента', 'Act', 'docs/project3/foundation_act.pdf');

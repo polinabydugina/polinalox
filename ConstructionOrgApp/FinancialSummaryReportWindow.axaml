@@ -1,0 +1,19 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ConstructionOrgApp.FinancialSummaryReportWindow"
+        Title="Финансовый сводный отчёт"
+        Width="900" Height="600">
+	<DataGrid Name="DataGridFinancialSummary"
+			  AutoGenerateColumns="False"
+			  IsReadOnly="True"
+			  Margin="10">
+		<DataGrid.Columns>
+			<DataGridTextColumn Header="Проект" Binding="{Binding ProjectName}" Width="200"/>
+			<DataGridTextColumn Header="Заказчик" Binding="{Binding CustomerName}" Width="180"/>
+			<DataGridTextColumn Header="План, ₽" Binding="{Binding PlannedBudget, StringFormat='{}{0:N0}'}" Width="120"/>
+			<DataGridTextColumn Header="Факт, ₽" Binding="{Binding ActualExpenses, StringFormat='{}{0:N0}'}" Width="120"/>
+			<DataGridTextColumn Header="Отклонение, ₽" Binding="{Binding Deviation, StringFormat='{}{0:N0}'}" Width="130"/>
+			<DataGridTextColumn Header="Экономия, %" Binding="{Binding ProfitabilityPercent, StringFormat='{}{0:F1}%'}" Width="120"/>
+		</DataGrid.Columns>
+	</DataGrid>
+</Window>

@@ -1,0 +1,11 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ConstructionOrgApp.ResourcesMainWindow"
+        Title="Учёт ресурсов и логистика"
+        Width="400" Height="300">
+	<StackPanel Margin="20" Spacing="15">
+		<Button Name="BtnEmployees" Content="Сотрудники" Click="BtnEmployees_Click" Height="40"/>
+		<Button Name="BtnEquipment" Content="Оборудование и техника" Click="BtnEquipment_Click" Height="40"/>
+		<Button Name="BtnMaterials" Content="Материалы и склад" Click="BtnMaterials_Click" Height="40"/>
+	</StackPanel>
+</Window>

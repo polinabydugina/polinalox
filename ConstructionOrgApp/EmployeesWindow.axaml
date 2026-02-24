@@ -1,0 +1,25 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ConstructionOrgApp.EmployeesWindow"
+        Title="Сотрудники"
+        Width="800" Height="500">
+	<DockPanel>
+		<StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="5">
+			<TextBox Name="TxtSearchEmployee" Watermark="Поиск по ФИО..." Width="250" TextChanged="TxtSearchEmployee_TextChanged"/>
+		</StackPanel>
+		<Button DockPanel.Dock="Top" Content="Назначить на проект" Click="BtnAssignToProject_Click" Margin="5"/>
+		<DataGrid Name="DataGridEmployees"
+				  AutoGenerateColumns="False"
+				  IsReadOnly="True"
+				  SelectionMode="Single"
+				  Margin="5">
+			<DataGrid.Columns>
+				<DataGridTextColumn Header="ID" Binding="{Binding Employeeid}" Width="50"/>
+				<DataGridTextColumn Header="ФИО" Binding="{Binding Fullname}" Width="200"/>
+				<DataGridTextColumn Header="Должность" Binding="{Binding Position}" Width="150"/>
+				<DataGridTextColumn Header="Квалификация" Binding="{Binding Qualification}" Width="200"/>
+				<DataGridTextColumn Header="Ставка (₽/ч)" Binding="{Binding Hourlyrate}" Width="100"/>
+			</DataGrid.Columns>
+		</DataGrid>
+	</DockPanel>
+</Window>

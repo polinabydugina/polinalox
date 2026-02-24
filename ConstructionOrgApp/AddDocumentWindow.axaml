@@ -1,0 +1,25 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ConstructionOrgApp.AddDocumentWindow"
+        Title="Добавить документ"
+        Width="500" Height="350">
+	<StackPanel Margin="15" Spacing="12">
+		<TextBox Name="TxtTitle" Watermark="Название документа"/>
+
+		<ComboBox Name="ComboType" PlaceholderText="Тип документа">
+			<ComboBoxItem Content="Contract"/>
+			<ComboBoxItem Content="Estimate"/>
+			<ComboBoxItem Content="Act"/>
+			<ComboBoxItem Content="Report"/>
+			<ComboBoxItem Content="Specification"/>
+			<ComboBoxItem Content="Other"/>
+		</ComboBox>
+
+		<TextBox Name="TxtFilePath" Watermark="Путь к файлу (например, docs/project1/contract.pdf)"/>
+
+		<TextBlock Text="Дата загрузки" FontSize="12" Foreground="Gray"/>
+		<DatePicker Name="DatePicker"/>
+
+		<Button Content="Сохранить" Click="BtnSave_Click" Height="35" Margin="0,10"/>
+	</StackPanel>
+</Window>

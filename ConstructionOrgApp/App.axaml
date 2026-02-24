@@ -1,0 +1,29 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ConstructionOrgApp.App"
+             RequestedThemeVariant="Light">
+             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+
+    <Application.Styles>
+		<Style Selector="Button">
+			<Setter Property="Background" Value="#2563EB"/>
+			<Setter Property="Foreground" Value="White"/>
+			<Setter Property="BorderThickness" Value="0"/>
+			<Setter Property="CornerRadius" Value="4"/>
+			<Setter Property="Padding" Value="12,6"/>
+			<Setter Property="FontSize" Value="14"/>
+			<Setter Property="MinWidth" Value="80"/>
+			<Setter Property="MinHeight" Value="32"/>
+		</Style>
+
+		<Style Selector="Button:pointerover">
+			<Setter Property="Background" Value="#1D4ED8"/>
+		</Style>
+
+		<Style Selector="Button:disabled">
+			<Setter Property="Background" Value="#9CA3AF"/>
+		</Style>
+		<StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml"/>
+        <FluentTheme />
+    </Application.Styles>
+</Application>

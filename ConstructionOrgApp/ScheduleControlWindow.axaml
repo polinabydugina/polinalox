@@ -1,0 +1,35 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ConstructionOrgApp.ScheduleControlWindow"
+        Title="Контроль сроков выполнения проекта"
+        Width="950" Height="600">
+	<DockPanel>
+		<StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="10">
+			<TextBlock Text="Проект: " FontWeight="Bold"/>
+			<TextBlock Name="TxtProjectName" Margin="5,0"/>
+			<Button Name="BtnNotifications" Content="Уведомления" Click="BtnNotifications_Click" Margin="15,0,0,0"/>
+		</StackPanel>
+
+		<DataGrid Name="DataGridStages"
+				  AutoGenerateColumns="False"
+				  IsReadOnly="True"
+				  Margin="10">
+			<DataGrid.Columns>
+				<DataGridTextColumn Header="Этап" Binding="{Binding Name}" Width="180"/>
+				<DataGridTextColumn Header="План: с" Binding="{Binding Plannedstartdate, StringFormat=d}" Width="90"/>
+				<DataGridTextColumn Header="План: по" Binding="{Binding Plannedenddate, StringFormat=d}" Width="90"/>
+				<!--<DataGridTextColumn Header="Факт: с" Binding="{Binding Actualstartdate, StringFormat=d}" Width="90"/>
+				<DataGridTextColumn Header="Факт: по" Binding="{Binding Actualenddate, StringFormat=d}" Width="90"/>-->
+				<DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="100"/>
+				<!--<DataGridTextColumn Header="Задержка, дн." Binding="{Binding Delaydays}" Width="100"/>-->
+				<DataGridTemplateColumn Header="Индикатор" Width="120">
+					<DataGridTemplateColumn.CellTemplate>
+						<DataTemplate>
+							<Border Background="{Binding GanttColor}" Height="20" CornerRadius="3"/>
+						</DataTemplate>
+					</DataGridTemplateColumn.CellTemplate>
+				</DataGridTemplateColumn>
+			</DataGrid.Columns>
+		</DataGrid>
+	</DockPanel>
+</Window>

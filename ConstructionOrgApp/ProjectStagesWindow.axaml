@@ -1,0 +1,21 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ConstructionOrgApp.ProjectStagesWindow"
+		
+        Title="Этапы проекта: {Binding ProjectName}"
+        Width="800" Height="500">
+	<DataGrid Name="DataGridStages"
+			  AutoGenerateColumns="False"
+			  IsReadOnly="True"
+			  Margin="5">
+		<DataGrid.Columns>
+			<DataGridTextColumn Header="Этап" Binding="{Binding Name}" Width="200" />
+			<DataGridTextColumn Header="Описание" Binding="{Binding Description}" Width="250" />
+			<DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="100" />
+			<DataGridTextColumn Header="План: с" Binding="{Binding Plannedstartdate, StringFormat=d}" Width="90" />
+			<DataGridTextColumn Header="План: по" Binding="{Binding Plannedenddate, StringFormat=d}" Width="90" />
+			<DataGridTextColumn Header="Факт: с" Binding="{Binding Actualstartdate, StringFormat=d}" Width="90" />
+			<DataGridTextColumn Header="Факт: по" Binding="{Binding Actualenddate, StringFormat=d}" Width="90" />
+		</DataGrid.Columns>
+	</DataGrid>
+</Window>

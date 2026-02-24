@@ -1,0 +1,26 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ConstructionOrgApp.AddExpenseWindow"
+        Title="Добавить расход"
+        Width="450" Height="320">
+	<StackPanel Margin="15" Spacing="12">
+		<TextBlock Text="Тип расхода" Foreground="#888"/>
+		<ComboBox Name="ComboType" PlaceholderText="Выберите тип">
+			<ComboBoxItem Content="Labor"/>
+			<ComboBoxItem Content="Material"/>
+			<ComboBoxItem Content="Equipment"/>
+			<ComboBoxItem Content="Other"/>
+		</ComboBox>
+
+		<TextBlock Text="Описание" Foreground="#888"/>
+		<TextBox Name="TxtDescription" Watermark="Описание"/>
+
+		<TextBlock Text="Сумма (₽)" Foreground="#888"/>
+		<TextBox Name="TxtAmount" Watermark="Сумма"/>
+
+		<TextBlock Text="Дата расхода" Foreground="#888"/>
+		<DatePicker Name="DatePicker" />
+
+		<Button Content="Сохранить" Click="BtnSave_Click" Height="35" Margin="0,10"/>
+	</StackPanel>
+</Window>

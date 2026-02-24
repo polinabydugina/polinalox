@@ -1,0 +1,28 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ConstructionOrgApp.DocumentsWindow"
+        Title="Документы проекта"
+        Width="800" Height="550">
+	<DockPanel>
+		<StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="5">
+			<TextBlock Text="Проект: " FontWeight="Bold"/>
+			<TextBlock Name="TxtProjectName" Margin="5,0"/>
+			<Button Name="BtnAddDoc" Content="Добавить документ" Click="BtnAddDoc_Click" Margin="10,0,0,0"/>
+		</StackPanel>
+
+		<TextBox Name="TxtSearchDoc" DockPanel.Dock="Top" Watermark="Поиск по названию или типу..." Margin="5" TextChanged="TxtSearchDoc_TextChanged"/>
+
+		<DataGrid Name="DataGridDocuments"
+				  AutoGenerateColumns="False"
+				  IsReadOnly="True"
+				  SelectionMode="Single"
+				  Margin="5">
+			<DataGrid.Columns>
+				<DataGridTextColumn Header="Название" Binding="{Binding Title}" Width="250"/>
+				<DataGridTextColumn Header="Тип" Binding="{Binding Documenttype}" Width="120"/>
+				<DataGridTextColumn Header="Путь к файлу" Binding="{Binding Filepath}" Width="300"/>
+				<DataGridTextColumn Header="Дата загрузки" Binding="{Binding Uploaddate, StringFormat=d}" Width="100"/>
+			</DataGrid.Columns>
+		</DataGrid>
+	</DockPanel>
+</Window>

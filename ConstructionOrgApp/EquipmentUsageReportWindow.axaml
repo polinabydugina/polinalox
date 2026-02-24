@@ -1,0 +1,19 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ConstructionOrgApp.EquipmentUsageReportWindow"
+        Title="Отчёт: Использование оборудования"
+        Width="850" Height="550">
+	<DataGrid Name="DataGridEquipmentUsage"
+			  AutoGenerateColumns="False"
+			  IsReadOnly="True"
+			  Margin="10">
+		<DataGrid.Columns>
+			<DataGridTextColumn Header="Оборудование" Binding="{Binding Name}" Width="200"/>
+			<DataGridTextColumn Header="Тип" Binding="{Binding Type}" Width="150"/>
+			<DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="100"/>
+			<DataGridTextColumn Header="Местоположение" Binding="{Binding Location}" Width="180"/>
+			<DataGridTextColumn Header="Проект" Binding="{Binding ProjectName}" Width="180"/>
+			<DataGridTextColumn Header="Дней в использовании" Binding="{Binding Totaldaysused}" Width="130"/>
+		</DataGrid.Columns>
+	</DataGrid>
+</Window>

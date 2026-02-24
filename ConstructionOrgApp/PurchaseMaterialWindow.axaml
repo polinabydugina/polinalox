@@ -1,0 +1,13 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ConstructionOrgApp.PurchaseMaterialWindow"
+        Title="Закупка материалов"
+        Width="500" Height="400">
+	<StackPanel Margin="15" Spacing="12">
+		<ComboBox Name="ComboMaterials" PlaceholderText="Материал" />
+		<ComboBox Name="ComboProjects" PlaceholderText="Проект (опционально)" />
+		<TextBox Name="TxtQuantity" Watermark="Количество" />
+		<TextBlock Name="TxtTotalCost" Text="Итого: 0 ₽" FontSize="16" FontWeight="Bold"/>
+		<Button Content="Оформить закупку" Click="BtnPurchase_Click" Height="35" Margin="0,10"/>
+	</StackPanel>
+</Window>

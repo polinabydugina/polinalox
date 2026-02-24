@@ -1,0 +1,23 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ConstructionOrgApp.MaterialsWindow"
+        Title="Материалы и складские остатки"
+        Width="700" Height="450">
+	<DockPanel>
+		<StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="5">
+			<Button Content="Закупить материал" Click="BtnPurchase_Click" Margin="0,0,5,0"/>
+			<Button Content="Редактировать остаток" Click="BtnEditStock_Click"/>
+		</StackPanel>
+	<DataGrid Name="DataGridMaterials"
+			  AutoGenerateColumns="False"
+			  IsReadOnly="True"
+			  Margin="5">
+		<DataGrid.Columns>
+			<DataGridTextColumn Header="Материал" Binding="{Binding Name}" Width="200"/>
+			<DataGridTextColumn Header="Ед. изм." Binding="{Binding Unit}" Width="80"/>
+			<DataGridTextColumn Header="Цена за ед." Binding="{Binding Unitprice}" Width="100"/>
+			<DataGridTextColumn Header="Остаток на складе" Binding="{Binding Stock.Quantity}" Width="130"/>
+		</DataGrid.Columns>
+	</DataGrid>
+	</DockPanel>
+</Window>

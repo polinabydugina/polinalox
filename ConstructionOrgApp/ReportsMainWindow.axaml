@@ -1,0 +1,11 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ConstructionOrgApp.ReportsMainWindow"
+        Title="Отчёты"
+        Width="450" Height="350">
+	<StackPanel Margin="20" Spacing="15">
+		<Button Content="Загрузка персонала" Click="BtnStaffLoad_Click" Height="40"/>
+		<Button Content="Использование оборудования" Click="BtnEquipmentUsage_Click" Height="40"/>
+		<Button Content="Финансовые показатели" Click="BtnFinancialSummary_Click" Height="40"/>
+	</StackPanel>
+</Window>
